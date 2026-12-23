@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\PurchasingController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -22,5 +23,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/locations', [InventoryController::class, 'locations']);
         Route::post('/stock/adjust', [InventoryController::class, 'adjust']);
         Route::post('/stock/transfer', [InventoryController::class, 'transfer']);
+        Route::get('/purchasing', [PurchasingController::class, 'index']);
+        Route::post('/suppliers', [PurchasingController::class, 'supplier']);
+        Route::post('/purchase-orders', [PurchasingController::class, 'order']);
+        Route::patch('/purchase-orders/{order}', [PurchasingController::class, 'transition'])->whereNumber('order');
     });
 });
