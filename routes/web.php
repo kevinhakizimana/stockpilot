@@ -1,0 +1,26 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InventoryController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::get('/register', [AuthController::class, 'loginPage'])->name('register');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', fn () => view('stockpilot'))->name('dashboard');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::prefix('/api')->name('api.')->group(function () {
+        Route::get('/dashboard', [InventoryController::class, 'dashboard']);
+        Route::post('/products', [InventoryController::class, 'products']);
+        Route::patch('/products/{product}', [InventoryController::class, 'updateProduct']);
+        Route::post('/locations', [InventoryController::class, 'locations']);
+        Route::post('/stock/adjust', [InventoryController::class, 'adjust']);
+        Route::post('/stock/transfer', [InventoryController::class, 'transfer']);
+    });
+});
