@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import Purchasing from './Purchasing.vue';
 import Sales from './Sales.vue';
+import Expenses from './Expenses.vue';
 
 const appRoot = document.querySelector('#app');
 const userName = appRoot?.dataset.user || 'Inventory manager';
@@ -123,7 +124,7 @@ onMounted(load);
             <a class="brand" href="/" aria-label="StockPilot home"><span class="brand-mark">S</span><span>StockPilot</span></a>
             <div class="workspace-label">INVENTORY WORKSPACE</div>
             <nav class="nav-list" aria-label="Main navigation">
-                <button v-for="item in ['Overview', 'Products', 'Stock movements', 'Locations', 'Purchasing', 'Sales & POS']" :key="item" :class="['nav-item', { active: page === item }]" @click="page = item">
+                <button v-for="item in ['Overview', 'Products', 'Stock movements', 'Locations', 'Purchasing', 'Sales & POS', 'Expenses']" :key="item" :class="['nav-item', { active: page === item }]" @click="page = item">
                     <span class="nav-glyph" aria-hidden="true">{{ { Overview: '◫', Products: '▦', 'Stock movements': '↔', Locations: '⌖' }[item] }}</span>{{ item }}
                 </button>
             </nav>
@@ -171,6 +172,7 @@ onMounted(load);
             <section v-else-if="page === 'Locations'" class="surface full-surface"><div class="section-heading"><div><p class="eyebrow">STORAGE NETWORK</p><h2>Stock locations</h2></div><button class="button primary" @click="showModal('location')">＋ Add location</button></div><div v-if="!state.locations.length" class="empty-state"><span class="empty-icon">⌖</span><strong>Create your first stock location</strong><p>Locations can represent a warehouse, retail floor, or another stockroom.</p><button class="button primary" @click="showModal('location')">Add location</button></div><div v-else class="location-grid"><article v-for="location in state.locations" :key="location.id" class="location-card"><span class="location-glyph">⌖</span><p class="eyebrow">{{ location.code }}</p><h3>{{ location.name }}</h3><p>{{ location.address || 'Address not recorded' }}</p><small>{{ state.products.filter((product) => product.stock_by_location.some((balance) => balance.code === location.code && balance.quantity > 0)).length }} SKUs with stock</small></article></div></section>
             <Purchasing v-if="page === 'Purchasing'" :request="request" :products="state.products" :locations="state.locations" @changed="load" />
             <Sales v-if="page === 'Sales & POS'" :request="request" :products="state.products" :locations="state.locations" @changed="load" />
+            <Expenses v-if="page === 'Expenses'" :request="request" />
         </main>
 
         <div v-if="modal" class="modal-backdrop" @click.self="modal = ''" @keydown.esc="modal = ''"><section class="modal-card" role="dialog" aria-modal="true" :aria-label="modal === 'product' ? 'Create product' : modal === 'location' ? 'Add location' : modal === 'transfer' ? 'Transfer stock' : 'Record stock movement'"><button class="modal-close" aria-label="Close dialog" @click="modal = ''">×</button><p class="eyebrow">{{ modal === 'product' ? 'NEW SKU' : modal === 'location' ? 'NEW STOCKROOM' : modal === 'transfer' ? 'MOVE BETWEEN LOCATIONS' : 'INVENTORY TRANSACTION' }}</p><h2>{{ modal === 'product' ? 'Add a product' : modal === 'location' ? 'Add a stock location' : modal === 'transfer' ? 'Transfer stock' : 'Record stock movement' }}</h2><p class="modal-intro">{{ modal === 'product' ? 'Set a SKU and a reorder point for clear stock planning.' : modal === 'location' ? 'Keep a distinct, traceable stock balance for each location.' : modal === 'transfer' ? 'Move on-hand stock between two active locations.' : 'Every receipt and issue is recorded in the audit trail.' }}</p><div v-if="formError" class="form-error" role="alert">{{ formError }}</div>

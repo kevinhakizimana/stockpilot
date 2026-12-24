@@ -49,9 +49,13 @@ Feature tests use an in-memory SQLite database and cover login protection, regis
 - Stock changes and transfers run in a database transaction while locking the product and balance records. The ledger records each successful movement.
 - Do not deploy with `APP_DEBUG=true`. Use HTTPS and a least-privilege MySQL account in production.
 
+## Expenses
+
+Record, edit and delete operating expenses. Filter by date and review totals by category. Amounts are stored in cents and displayed in USD.
+
 ## Scope still missing
 
-See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for module coverage. Purchase approval and partial deliveries, full invoicing, expense management, staff workflows, bulk import and export, and notifications remain incomplete.
+See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for module coverage. Purchase approval and partial deliveries, full invoicing, advanced expense workflows, staff workflows, bulk import and export, and notifications remain incomplete.
 
 ## License
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\PurchasingController;
 use App\Http\Controllers\SalesController;
@@ -18,6 +19,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::prefix('/api')->name('api.')->group(function () {
+        Route::get('/expenses', [ExpenseController::class, 'index']);
+        Route::post('/expenses', [ExpenseController::class, 'store']);
+        Route::patch('/expenses/{expense}', [ExpenseController::class, 'update'])->whereNumber('expense');
+        Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->whereNumber('expense');
         Route::get('/dashboard', [InventoryController::class, 'dashboard']);
         Route::post('/products', [InventoryController::class, 'products']);
         Route::patch('/products/{product}', [InventoryController::class, 'updateProduct']);
