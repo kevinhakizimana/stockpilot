@@ -1,6 +1,6 @@
 # StockPilot
 
-An open source stock and inventory workspace by **Kevin Hakizimana**. The supplied master prompt names StockPilot and specifies Laravel, Vue 3, and MySQL, but cuts off before its product-specific requirements. This implementation uses a practical inventory workflow inferred from the product name; that inferred scope is not a substitute for the missing original specification.
+An open source inventory and sales workspace by **Kevin Hakizimana**. The full product requirements are recorded in [SPECIFICATION.md](SPECIFICATION.md).
 
 ## Working alpha scope
 
@@ -10,6 +10,7 @@ An open source stock and inventory workspace by **Kevin Hakizimana**. The suppli
 - Transactional receipts, issues, and inter-location transfers.
 - Negative stock prevention, product/location ownership checks, persisted balances, and an immutable movement ledger.
 - Reorder watch, inventory value from entered unit cost, search/category filtering, and a responsive Vue 3 interface.
+- Suppliers, basic purchase orders, checkout, partial payments, returns, refund records, printable receipts and gross profit reporting.
 
 ## Local setup
 
@@ -50,7 +51,7 @@ Feature tests use an in-memory SQLite database and cover login protection, regis
 
 ## Scope still missing
 
-The prompt ends during NetScope section 5.12; it includes no detailed StockPilot requirements. Supplier and purchase-order workflows, barcode scanning, returns, multi-user roles, CSV import/export, notifications, and multi-currency accounting are not claimed as implemented.
+See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for module coverage. Purchase approval and partial deliveries, full invoicing, expense management, staff workflows, bulk import and export, and notifications remain incomplete.
 
 ## License
 
