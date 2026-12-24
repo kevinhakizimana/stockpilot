@@ -39,6 +39,10 @@ class InventoryController extends Controller
     public function products(Request $request): JsonResponse
     {
         $data = $request->validate(['sku' => ['required', 'string', 'max:80'], 'name' => ['required', 'string', 'max:180'], 'category' => ['nullable', 'string', 'max:100'], 'unit' => ['required', 'string', 'max:24'], 'reorder_point' => ['required', 'numeric', 'min:0', 'max:999999999.999'], 'unit_cost' => ['required', 'numeric', 'min:0', 'max:999999999.99'], 'description' => ['nullable', 'string', 'max:4000']]);
+        $data += $request->validate(['selling_price'=>['sometimes','numeric','min:0','max:999999.99'],
+            'tax_basis_points'=>['sometimes','integer','min:0','max:10000'],
+            'barcode'=>['nullable','string','max:80',Rule::unique('products','barcode')->where('user_id',$request->user()->id)],
+            'active'=>['sometimes','boolean']]);
         $product = Product::create([...$data, 'user_id' => $request->user()->id, 'category' => $data['category'] ?? 'General']);
         return response()->json($this->presentProduct($product->load('balances.location')), 201);
     }
@@ -47,6 +51,10 @@ class InventoryController extends Controller
     {
         abort_unless($product->user_id === $request->user()->id, 404);
         $data = $request->validate(['sku' => ['sometimes', 'required', 'string', 'max:80', Rule::unique('products', 'sku')->where('user_id', $request->user()->id)->ignore($product->id)], 'name' => ['sometimes', 'required', 'string', 'max:180'], 'category' => ['sometimes', 'string', 'max:100'], 'unit' => ['sometimes', 'required', 'string', 'max:24'], 'reorder_point' => ['sometimes', 'numeric', 'min:0'], 'unit_cost' => ['sometimes', 'numeric', 'min:0'], 'description' => ['nullable', 'string', 'max:4000']]);
+        $data += $request->validate(['selling_price'=>['sometimes','numeric','min:0','max:999999.99'],
+            'tax_basis_points'=>['sometimes','integer','min:0','max:10000'],
+            'barcode'=>['nullable','string','max:80',Rule::unique('products','barcode')->where('user_id',$request->user()->id)->ignore($product->id)],
+            'active'=>['sometimes','boolean']]);
         $product->update($data);
         return response()->json($this->presentProduct($product->fresh('balances.location')));
     }

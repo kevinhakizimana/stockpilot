@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\PurchasingController;
+use App\Http\Controllers\SalesController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -27,5 +28,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/suppliers', [PurchasingController::class, 'supplier']);
         Route::post('/purchase-orders', [PurchasingController::class, 'order']);
         Route::patch('/purchase-orders/{order}', [PurchasingController::class, 'transition'])->whereNumber('order');
+        Route::get('/sales', [SalesController::class, 'index']);
+        Route::get('/sales-report', [SalesController::class, 'report']);
+        Route::post('/customers', [SalesController::class, 'customer']);
+        Route::post('/sales', [SalesController::class, 'create']);
+        Route::post('/sales/{sale}/payments', [SalesController::class, 'payment'])->whereNumber('sale');
+        Route::post('/sales/{sale}/returns', [SalesController::class, 'returnLine'])->whereNumber('sale');
+        Route::post('/sales/{sale}/refunds', [SalesController::class, 'refund'])->whereNumber('sale');
     });
 });
